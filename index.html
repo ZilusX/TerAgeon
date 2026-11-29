@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دردشة دولية</title>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+<div id="login" class="screen">
+  <div class="card">
+    <h1>🌍 دردشة دولية</h1>
+    <p>راسل وكلم أي حد في أي دولة</p>
+    <input id="nameInput" placeholder="اختار اسمك" maxlength="20">
+    <input id="countryInput" placeholder="دولتك (اختياري)" maxlength="30">
+    <button id="joinBtn">دخول</button>
+    <div id="loginError" class="error"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="me">👤 <span id="meName"></span></div>
+    <div class="hint">اكتب اسم صاحبك بالظبط زي ما اختاره (لازم يكون فاتح الموقع) وابدأ كلمه.</div>
+    <div class="add-row">
+      <input id="addInput" placeholder="اسم الشخص">
+      <button id="addBtn">إضافة</button>
+    </div>
+    <h3>جهات الاتصال</h3>
+    <ul id="userList"></ul>
+  </aside>
+
+  <main id="chatPanel">
+    <header id="chatHeader">
+      <button id="backBtn" class="icon mobile-only">➡️</button>
+      <span id="peerTitle">اختار شخص تراسله</span>
+      <span class="spacer"></span>
+      <button id="voiceCallBtn" class="icon" title="مكالمة صوتية" disabled>📞</button>
+      <button id="videoCallBtn" class="icon" title="مكالمة فيديو" disabled>🎥</button>
+    </header>
+    <div id="messages"></div>
+    <footer id="composer">
+      <button id="recBtn" class="icon" title="رسالة صوتية" disabled>🎤</button>
+      <input id="msgInput" placeholder="اكتب رسالة..." disabled>
+      <button id="sendBtn" disabled>إرسال</button>
+    </footer>
+  </main>
+</div>
+
+<div id="incoming" class="modal hidden">
+  <div class="card">
+    <h2 id="incomingText"></h2>
+    <div class="row">
+      <button id="acceptBtn" class="green">رد ✅</button>
+      <button id="rejectBtn" class="red">رفض ❌</button>
+    </div>
+  </div>
+</div>
+
+<div id="callView" class="hidden">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div id="callStatus"></div>
+  <div class="call-controls">
+    <button id="muteBtn" class="round">🎙️</button>
+    <button id="camBtn" class="round">📷</button>
+    <button id="hangBtn" class="round red">📵</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
